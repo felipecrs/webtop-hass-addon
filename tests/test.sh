@@ -70,14 +70,24 @@ login_again() {
     wait_for "the KDE desktop" x xdotool search --onlyvisible --class plasmashell
 }
 
-wait_for "the KDE desktop" x xdotool search --onlyvisible --class plasmashell
+# Records every start of Konsole, even one that closes before it can be seen.
+docker compose exec -T webtop sh -c 'cat >/usr/local/bin/konsole && chmod +x /usr/local/bin/konsole' <<'EOF'
+#!/bin/sh
+touch /tmp/konsole-started
+exec /usr/bin/konsole "$@"
+EOF
+
+# Without an initialize.sh there is nothing to show, not even a terminal that flashes by.
+login_again
 sleep 10
 check_only_desktop_windows "no initialize.sh"
+x test ! -e /tmp/konsole-started
 
 # initialize.sh runs in Konsole at login, which closes once the script succeeds.
 set_user_script 0
 login_again
 wait_for "initialize.sh to run in Konsole" x grep -q konsole /tmp/initialize.parent
+x test -e /tmp/konsole-started
 wait_for "Konsole to close" gone x xdotool search --onlyvisible --class konsole
 check_only_desktop_windows "initialize.sh succeeded"
 
