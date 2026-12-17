@@ -1,5 +1,5 @@
-# https://github.com/linuxserver/docker-webtop/releases?q=debian-xfce-
-FROM ghcr.io/linuxserver/webtop:debian-xfce-29bafeb8-ls227
+# https://github.com/linuxserver/docker-webtop/releases?q=debian-kde-
+FROM ghcr.io/linuxserver/webtop:debian-kde-e8a815ca-ls212
 
 COPY rootfs/ /
 
