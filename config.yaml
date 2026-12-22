@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Webtop
-version: e8a815ca-ls212
+version: f017e180-ls213
 slug: webtop
 description: Full Debian KDE desktop environment accessible via any modern web browser
 url: https://github.com/felipecrs/webtop-hass-addons
