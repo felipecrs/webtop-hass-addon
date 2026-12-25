@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Webtop
-version: f017e180-ls213
+version: f017e180-ls213-1
 slug: webtop
 description: Full Debian KDE desktop environment accessible via any modern web browser
 url: https://github.com/felipecrs/webtop-hass-addons
@@ -14,6 +14,12 @@ panel_icon: mdi:remote-desktop
 video: true
 docker_api: true
 backup: cold
+# Left out of backups: caches and proot-apps, which can be downloaded again.
+# Supervisor matches these against /data/app_configs/<slug>/..., not /config.
+backup_exclude:
+  - "*_webtop/.cache/*"
+  - "*_webtop/.config/chromium/component_crx_cache/*"
+  - "*_webtop/proot-apps/*"
 map:
   - type: addon_config
     path: /config
