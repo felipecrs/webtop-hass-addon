@@ -1,5 +1,5 @@
 # https://github.com/linuxserver/docker-webtop/releases?q=debian-kde-
-FROM ghcr.io/linuxserver/webtop:debian-kde-f017e180-ls213
+FROM ghcr.io/linuxserver/webtop:debian-kde-f017e180-ls214
 
 COPY rootfs/ /
 
